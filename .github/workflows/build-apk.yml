@@ -1,4 +1,4 @@
-name: Build SuaraStream APK
+name: Build YoStream APK
 
 on:
   push:
@@ -16,12 +16,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
       - name: Accept SDK licenses & install API 34
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK_MANAGER="$(command -v sdkmanager || ls $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -n 1)"
+          yes | "$SDK_MANAGER" --licenses > /dev/null || true
+          "$SDK_MANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
